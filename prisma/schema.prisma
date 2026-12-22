@@ -1,0 +1,77 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum ProductType {
+  SOFTWARE
+  HARDWARE
+  SERVICE
+}
+
+model Industry {
+  id          String    @id @default(cuid())
+  name        String
+  slug        String    @unique
+  description String?
+  imageUrl    String?
+  products    Product[] @relation("ProductIndustries")
+  createdAt   DateTime  @default(now())
+}
+
+model Product {
+  id          String      @id @default(cuid())
+  name        String
+  slug        String      @unique
+  type        ProductType
+  summary     String
+  description String      @db.Text
+  imageUrl    String?
+  brochureUrl String?
+  specs       Json?       // Contoh: [{ "label": "Dimensi", "value": "20x15 cm" }]
+  isFeatured  Boolean     @default(false)
+
+  industries  Industry[]  @relation("ProductIndustries")
+  relatedTo   Product[]   @relation("ProductRelations")
+  relatedFrom Product[]   @relation("ProductRelations")
+
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+}
+
+model Post {
+  id        String    @id @default(cuid())
+  title     String
+  slug      String    @unique
+  category  String    // "BLOG" | "EVENT" | "NEWS"
+  content   String    @db.Text
+  imageUrl  String?
+  eventDate DateTime?
+  createdAt DateTime  @default(now())
+}
+
+model Setting {
+  id          Int    @id @default(1)
+  companyName String @default("CV. SADIGA JAYA UTAMA")
+  logoUrl     String @default("https://fnmtgacuwoldcexbzumr.supabase.co/storage/v1/object/public/catalog/branding/logo-sadiga.jpg")
+  waSoftware  String // Format: 628xxxxxxxxxx
+  waHardware  String // Format: 628xxxxxxxxxx
+  email       String @default("info@sadigajayautama.com")
+  address     String
+}
+
+model User {
+  id        String   @id @default(cuid())
+  name      String
+  email     String   @unique
+  password  String   // scrypt hash: salt:hash
+  role      String   @default("ADMIN")
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

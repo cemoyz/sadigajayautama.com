@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Moonex Accent Tokens remapped from orange (#fa472a) to Sadiga Corporate Blue */
+  --sju-accent-1: #0a3673;
+  --sju-accent-2: #1d5ca8;
+  --sju-accent-soft: #eaf1fb;
+  --sju-ink: #0f172a;
+  --sju-muted: #475569;
+  --sju-surface: #f4f6f9;
+  --sju-border: #dce3ec;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white text-ink-primary antialiased;
+  }
+}
+
+.moonex-divider {
+  height: 1px;
+  width: 100%;
+  background-color: var(--sju-border);
+}
+
+.moonex-heading {
+  color: var(--sju-accent-1);
+  letter-spacing: -0.03em;
+  line-height: 1.06;
+}
+
+.moonex-arrow-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  transition: color 250ms ease, transform 250ms ease;
+}
+
+.moonex-arrow-link svg {
+  transition: transform 250ms ease;
+}
+
+.moonex-arrow-link:hover {
+  color: var(--sju-accent-2);
+}
+
+.moonex-arrow-link:hover svg {
+  transform: translate(3px, -3px);
+}
+
+.logo-blend {
+  mix-blend-mode: multiply;
+}
