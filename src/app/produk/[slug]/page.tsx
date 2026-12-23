@@ -154,9 +154,7 @@ export default async function ProductDetailPage({
 
           <p className="mt-3 flex items-center gap-1.5 text-xs text-ink-secondary">
             <CheckCircle2 className="h-4 w-4 text-emerald-600" />
-            Terhubung langsung ke tim sales{" "}
-            {product.type === "HARDWARE" ? "Hardware" : "Software & Service"}{" "}
-            ({setting.companyName}).
+            Terhubung langsung ke tim sales resmi {setting.companyName}.
           </p>
         </div>
       </div>

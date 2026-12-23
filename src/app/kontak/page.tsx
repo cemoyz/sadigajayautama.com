@@ -80,14 +80,14 @@ export default async function KontakPage() {
         <div className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-card">
           <div>
             <span className="inline-flex rounded-full bg-brand-light px-3 py-1 text-xs font-bold text-brand-primary">
-              Software &amp; Service
+              Elektronik &amp; IT
             </span>
             <h2 className="mt-4 text-xl font-extrabold text-brand-primary">
-              Sales Software &amp; Implementasi
+              Sales Elektronik &amp; Perangkat IT
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
-              Konsultasi demo aplikasi, lisensi cloud, integrasi sistem, dan
-              layanan training atau maintenance.
+              Konsultasi pengadaan Laptop, PC All-in-One, Interactive Flat
+              Panel (IFP), dan dukungan garansi resmi.
             </p>
             <p className="mt-4 text-lg font-bold text-ink-primary">
               +{setting.waSoftware}
@@ -97,14 +97,14 @@ export default async function KontakPage() {
             href={buildWhatsAppUrl({
               phone: setting.waSoftware,
               companyName: setting.companyName,
-              customMessage: `Halo tim Software & Service ${setting.companyName}, saya ingin berdiskusi mengenai solusi aplikasi untuk bisnis kami.`,
+              customMessage: `Halo tim Elektronik & IT ${setting.companyName}, saya ingin berdiskusi mengenai pengadaan perangkat untuk kebutuhan kami.`,
             })}
             target="_blank"
             rel="noopener noreferrer"
             className="mt-6 inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-emerald-700"
           >
             <MessageCircle className="h-4 w-4" />
-            Chat WhatsApp Software
+            Chat WhatsApp Elektronik
           </a>
         </div>
 
@@ -112,14 +112,14 @@ export default async function KontakPage() {
         <div className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-card">
           <div>
             <span className="inline-flex rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-800">
-              Hardware
+              Mebeler
             </span>
             <h2 className="mt-4 text-xl font-extrabold text-brand-primary">
-              Sales Hardware &amp; Perangkat
+              Sales Mebeler Sekolah &amp; Asrama
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
-              Tanyakan ketersediaan stok, spesifikasi teknis, garansi resmi, dan
-              penawaran harga paket bundling hardware.
+              Tanyakan ketersediaan stok, pemesanan kustom, harga set meja kursi
+              siswa, lemari arsip, ranjang susun, dan lemari santri.
             </p>
             <p className="mt-4 text-lg font-bold text-ink-primary">
               +{setting.waHardware}
@@ -129,14 +129,14 @@ export default async function KontakPage() {
             href={buildWhatsAppUrl({
               phone: setting.waHardware,
               companyName: setting.companyName,
-              customMessage: `Halo tim Hardware ${setting.companyName}, saya ingin menanyakan harga dan ketersediaan perangkat keras.`,
+              customMessage: `Halo tim Mebeler ${setting.companyName}, saya ingin menanyakan harga dan ketersediaan mebeler sekolah/asrama.`,
             })}
             target="_blank"
             rel="noopener noreferrer"
             className="mt-6 inline-flex items-center justify-center gap-2 rounded-xl bg-brand-primary px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-brand-accent"
           >
             <MessageCircle className="h-4 w-4" />
-            Chat WhatsApp Hardware
+            Chat WhatsApp Mebeler
           </a>
         </div>
       </div>

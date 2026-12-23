@@ -142,7 +142,7 @@ export function SiteFooter({ setting, industries }: SiteFooterProps) {
                 >
                   +{setting.waSoftware}
                   <span className="block text-xs font-normal text-ink-secondary">
-                    Software &amp; Service
+                    Elektronik &amp; IT
                   </span>
                 </a>
               </li>
@@ -158,7 +158,7 @@ export function SiteFooter({ setting, industries }: SiteFooterProps) {
                 >
                   +{setting.waHardware}
                   <span className="block text-xs font-normal text-ink-secondary">
-                    Hardware &amp; Perangkat
+                    Mebeler Sekolah &amp; Asrama
                   </span>
                 </a>
               </li>
