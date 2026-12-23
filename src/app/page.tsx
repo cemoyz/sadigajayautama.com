@@ -88,11 +88,11 @@ export default async function HomePage() {
 
           <div className="animate-sju-hero-4 lg:col-span-4">
             <div className="animate-sju-float bg-white p-6 shadow-2xl transition-transform duration-500 hover:scale-[1.02]">
-              <div className="aspect-[4/3] overflow-hidden bg-surface-muted p-4">
+              <div className="aspect-[4/3] overflow-hidden bg-surface-muted">
                 <img
-                  src={setting.logoUrl}
+                  src="https://fnmtgacuwoldcexbzumr.supabase.co/storage/v1/object/public/catalog/branding/hero.png"
                   alt={setting.companyName}
-                  className="logo-blend h-full w-full object-contain"
+                  className="h-full w-full object-cover"
                 />
               </div>
               <div className="mt-4 flex items-center justify-between border-t border-slate-200 pt-4 text-xs font-bold uppercase tracking-[0.12em] text-brand-primary">
