@@ -31,11 +31,11 @@ export function SiteHeader({
     <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
       <div className="mx-auto flex h-24 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link href="/" className="flex items-center gap-3.5">
-          <div className="flex h-12 w-12 items-center justify-center overflow-hidden bg-surface-muted p-1">
+          <div className="flex h-12 w-12 items-center justify-center overflow-hidden">
             <img
               src={logoUrl}
               alt={companyName}
-              className="logo-blend h-full w-full object-contain"
+              className="h-full w-full object-contain"
             />
           </div>
           <div className="leading-none">

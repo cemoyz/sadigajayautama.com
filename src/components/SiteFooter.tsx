@@ -64,7 +64,7 @@ export function SiteFooter({ setting, industries }: SiteFooterProps) {
               <img
                 src={setting.logoUrl}
                 alt={setting.companyName}
-                className="logo-blend h-12 w-12 object-contain"
+                className="h-12 w-12 object-contain"
               />
               <span className="text-sm font-extrabold uppercase tracking-[0.06em] text-brand-primary">
                 {setting.companyName}
