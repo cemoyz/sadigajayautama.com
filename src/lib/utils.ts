@@ -79,9 +79,9 @@ export function formatDateID(dateStr: string | null): string {
 }
 
 export const PRODUCT_TYPE_LABELS: Record<ProductType, string> = {
-  SOFTWARE: "Software",
-  HARDWARE: "Hardware",
-  SERVICE: "Service",
+  SOFTWARE: "Elektronik & IT",
+  HARDWARE: "Mebeler / Perangkat",
+  SERVICE: "Layanan",
 };
 
 export const PRODUCT_TYPE_BADGE_CLASSES: Record<ProductType, string> = {

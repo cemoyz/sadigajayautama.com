@@ -29,7 +29,7 @@ import {
   SettingDTO,
   UserDTO,
 } from "@/lib/types";
-import { slugify } from "@/lib/utils";
+import { PRODUCT_TYPE_LABELS, slugify } from "@/lib/utils";
 
 type TabKey = "products" | "industries" | "posts" | "users" | "settings";
 
@@ -98,7 +98,7 @@ export function AdminDashboard({
     id: "",
     name: "",
     slug: "",
-    type: "SOFTWARE" as ProductType,
+    type: "HARDWARE" as ProductType,
     summary: "",
     description: "",
     imageUrl: "",
@@ -494,9 +494,9 @@ export function AdminDashboard({
                     }
                     className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:border-brand-accent"
                   >
-                    <option value="SOFTWARE">SOFTWARE</option>
-                    <option value="HARDWARE">HARDWARE</option>
-                    <option value="SERVICE">SERVICE</option>
+                    <option value="SOFTWARE">Elektronik &amp; IT</option>
+                    <option value="HARDWARE">Mebeler / Perangkat</option>
+                    <option value="SERVICE">Layanan</option>
                   </select>
                 </div>
               </div>
@@ -750,9 +750,9 @@ export function AdminDashboard({
                     className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-ink-primary outline-none focus:border-brand-accent"
                   >
                     <option value="ALL">Semua Tipe</option>
-                    <option value="SOFTWARE">SOFTWARE</option>
-                    <option value="HARDWARE">HARDWARE</option>
-                    <option value="SERVICE">SERVICE</option>
+                    <option value="SOFTWARE">Elektronik &amp; IT</option>
+                    <option value="HARDWARE">Mebeler / Perangkat</option>
+                    <option value="SERVICE">Layanan</option>
                   </select>
                   <select
                     value={prodIndustryFilter}
@@ -817,7 +817,7 @@ export function AdminDashboard({
                       <div>
                         <div className="flex flex-wrap items-center gap-2">
                           <span className="rounded-full bg-brand-light px-2 py-0.5 text-[10px] font-bold text-brand-primary">
-                            {p.type}
+                            {PRODUCT_TYPE_LABELS[p.type]}
                           </span>
                           {p.isFeatured && (
                             <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-800">
@@ -1311,7 +1311,7 @@ export function AdminDashboard({
               </div>
               <div>
                 <label className="mb-1 block text-xs font-bold text-ink-secondary">
-                  WhatsApp Software &amp; Service (628xxx)
+                  WhatsApp Elektronik &amp; IT (628xxx)
                 </label>
                 <input
                   required
@@ -1324,7 +1324,7 @@ export function AdminDashboard({
               </div>
               <div>
                 <label className="mb-1 block text-xs font-bold text-ink-secondary">
-                  WhatsApp Hardware (628xxx)
+                  WhatsApp Mebeler (628xxx)
                 </label>
                 <input
                   required
