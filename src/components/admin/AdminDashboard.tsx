@@ -17,6 +17,8 @@ import {
   ExternalLink,
   AlertTriangle,
   CheckCircle2,
+  Search,
+  RotateCcw,
 } from "lucide-react";
 import {
   IndustryDTO,
@@ -107,6 +109,48 @@ export function AdminDashboard({
     specs: [{ label: "", value: "" }] as ProductSpec[],
   };
   const [prodForm, setProdForm] = useState(emptyProduct);
+
+  // --- Product Filter State ---
+  const [prodSearch, setProdSearch] = useState("");
+  const [prodTypeFilter, setProdTypeFilter] = useState<"ALL" | ProductType>("ALL");
+  const [prodIndustryFilter, setProdIndustryFilter] = useState("ALL");
+  const [prodFeaturedFilter, setProdFeaturedFilter] = useState<
+    "ALL" | "FEATURED" | "REGULAR"
+  >("ALL");
+
+  const filteredProducts = products.filter((p) => {
+    if (prodTypeFilter !== "ALL" && p.type !== prodTypeFilter) return false;
+    if (
+      prodIndustryFilter !== "ALL" &&
+      !p.industries.some((i) => i.id === prodIndustryFilter)
+    ) {
+      return false;
+    }
+    if (prodFeaturedFilter === "FEATURED" && !p.isFeatured) return false;
+    if (prodFeaturedFilter === "REGULAR" && p.isFeatured) return false;
+    if (prodSearch.trim()) {
+      const q = prodSearch.trim().toLowerCase();
+      return (
+        p.name.toLowerCase().includes(q) ||
+        p.slug.toLowerCase().includes(q) ||
+        p.summary.toLowerCase().includes(q)
+      );
+    }
+    return true;
+  });
+
+  const hasProdFilter =
+    prodSearch.trim() !== "" ||
+    prodTypeFilter !== "ALL" ||
+    prodIndustryFilter !== "ALL" ||
+    prodFeaturedFilter !== "ALL";
+
+  const resetProdFilters = () => {
+    setProdSearch("");
+    setProdTypeFilter("ALL");
+    setProdIndustryFilter("ALL");
+    setProdFeaturedFilter("ALL");
+  };
 
   const editProduct = (p: ProductDTO) => {
     setProdForm({
@@ -685,54 +729,129 @@ export function AdminDashboard({
 
             {/* Products List */}
             <div className="space-y-3 lg:col-span-7">
-              {products.map((p) => (
-                <div
-                  key={p.id}
-                  className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:flex-row sm:items-center"
-                >
-                  <div className="flex items-center gap-4">
-                    <img
-                      src={p.imageUrl || "/assets/img/portfolio/work-1.png"}
-                      alt={p.name}
-                      className="h-16 w-20 rounded-xl bg-surface-muted object-cover"
-                    />
-                    <div>
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="rounded-full bg-brand-light px-2 py-0.5 text-[10px] font-bold text-brand-primary">
-                          {p.type}
-                        </span>
-                        {p.isFeatured && (
-                          <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-800">
-                            Unggulan
+              {/* Filter Bar */}
+              <div className="space-y-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+                <div className="relative">
+                  <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                  <input
+                    type="text"
+                    value={prodSearch}
+                    onChange={(e) => setProdSearch(e.target.value)}
+                    placeholder="Cari nama produk, slug, atau ringkasan..."
+                    className="w-full rounded-lg border border-slate-200 bg-surface-muted py-2 pl-9 pr-3 text-sm outline-none focus:border-brand-accent focus:bg-white"
+                  />
+                </div>
+                <div className="grid gap-2 sm:grid-cols-3">
+                  <select
+                    value={prodTypeFilter}
+                    onChange={(e) =>
+                      setProdTypeFilter(e.target.value as "ALL" | ProductType)
+                    }
+                    className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-ink-primary outline-none focus:border-brand-accent"
+                  >
+                    <option value="ALL">Semua Tipe</option>
+                    <option value="SOFTWARE">SOFTWARE</option>
+                    <option value="HARDWARE">HARDWARE</option>
+                    <option value="SERVICE">SERVICE</option>
+                  </select>
+                  <select
+                    value={prodIndustryFilter}
+                    onChange={(e) => setProdIndustryFilter(e.target.value)}
+                    className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-ink-primary outline-none focus:border-brand-accent"
+                  >
+                    <option value="ALL">Semua Industri</option>
+                    {industries.map((ind) => (
+                      <option key={ind.id} value={ind.id}>
+                        {ind.name}
+                      </option>
+                    ))}
+                  </select>
+                  <select
+                    value={prodFeaturedFilter}
+                    onChange={(e) =>
+                      setProdFeaturedFilter(
+                        e.target.value as "ALL" | "FEATURED" | "REGULAR"
+                      )
+                    }
+                    className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-ink-primary outline-none focus:border-brand-accent"
+                  >
+                    <option value="ALL">Semua Status</option>
+                    <option value="FEATURED">Unggulan Saja</option>
+                    <option value="REGULAR">Non-Unggulan</option>
+                  </select>
+                </div>
+                <div className="flex items-center justify-between text-xs text-ink-secondary">
+                  <span>
+                    Menampilkan <strong className="text-brand-primary">{filteredProducts.length}</strong> dari{" "}
+                    <strong>{products.length}</strong> produk
+                  </span>
+                  {hasProdFilter && (
+                    <button
+                      type="button"
+                      onClick={resetProdFilters}
+                      className="inline-flex items-center gap-1 font-bold text-brand-accent hover:text-brand-primary"
+                    >
+                      <RotateCcw className="h-3 w-3" />
+                      Reset Filter
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              {filteredProducts.length === 0 ? (
+                <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-ink-secondary">
+                  Tidak ada produk yang sesuai dengan filter.
+                </div>
+              ) : (
+                filteredProducts.map((p) => (
+                  <div
+                    key={p.id}
+                    className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:flex-row sm:items-center"
+                  >
+                    <div className="flex items-center gap-4">
+                      <img
+                        src={p.imageUrl || "https://fnmtgacuwoldcexbzumr.supabase.co/storage/v1/object/public/catalog/branding/logo-sadiga.jpg"}
+                        alt={p.name}
+                        className="h-16 w-20 rounded-xl border border-slate-100 bg-white object-contain p-1"
+                      />
+                      <div>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="rounded-full bg-brand-light px-2 py-0.5 text-[10px] font-bold text-brand-primary">
+                            {p.type}
                           </span>
-                        )}
+                          {p.isFeatured && (
+                            <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-800">
+                              Unggulan
+                            </span>
+                          )}
+                        </div>
+                        <h3 className="mt-1 text-sm font-bold text-ink-primary">
+                          {p.name}
+                        </h3>
+                        <p className="text-xs text-ink-secondary">
+                          /{p.slug} • {p.industries.length} industri
+                        </p>
                       </div>
-                      <h3 className="mt-1 text-sm font-bold text-ink-primary">
-                        {p.name}
-                      </h3>
-                      <p className="text-xs text-ink-secondary">
-                        /{p.slug} • {p.industries.length} industri
-                      </p>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => editProduct(p)}
+                        className="rounded-lg border border-slate-200 p-2 text-ink-secondary hover:border-brand-accent hover:text-brand-primary"
+                      >
+                        <Pencil className="h-4 w-4" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => deleteProduct(p.id)}
+                        className="rounded-lg border border-slate-200 p-2 text-ink-secondary hover:border-red-300 hover:text-red-600"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </button>
                     </div>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => editProduct(p)}
-                      className="rounded-lg border border-slate-200 p-2 text-ink-secondary hover:border-brand-accent hover:text-brand-primary"
-                    >
-                      <Pencil className="h-4 w-4" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => deleteProduct(p.id)}
-                      className="rounded-lg border border-slate-200 p-2 text-ink-secondary hover:border-red-300 hover:text-red-600"
-                    >
-                      <Trash2 className="h-4 w-4" />
-                    </button>
-                  </div>
-                </div>
-              ))}
+                ))
+              )}
             </div>
           </div>
         )}
