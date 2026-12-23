@@ -4,6 +4,10 @@ import { Phone } from "lucide-react";
 import { getIndustries, getPosts, getProducts, getSetting } from "@/lib/data";
 import { ProductCard } from "@/components/ProductCard";
 import { buildWhatsAppUrl, formatDateID } from "@/lib/utils";
+import { Reveal } from "@/components/motion/Reveal";
+import { CountUp } from "@/components/motion/CountUp";
+import { MarqueeTicker } from "@/components/motion/MarqueeTicker";
+import { IndustryInteractiveList } from "@/components/motion/IndustryInteractiveList";
 
 export const dynamic = "force-dynamic";
 
@@ -28,34 +32,41 @@ export default async function HomePage() {
   const hardwareCount = allProducts.filter((p) => p.type === "HARDWARE").length;
   const serviceCount = allProducts.filter((p) => p.type === "SERVICE").length;
 
+  const tickerItems = [
+    "Software Enterprise",
+    "Hardware Resmi",
+    "Service & Implementasi",
+    ...industries.map((i) => i.name),
+  ];
+
   return (
     <div className="bg-white">
-      {/* 1. MOONEX HERO SHOWCASE (BLUE EDITION) */}
+      {/* 1. MOONEX HERO SHOWCASE (INTERACTIVE BLUE EDITION) */}
       <section className="relative overflow-hidden bg-brand-primary text-white">
         <div
-          className="pointer-events-none absolute inset-0 opacity-25"
+          className="pointer-events-none absolute inset-0 opacity-30"
           style={{
             backgroundImage:
-              "radial-gradient(circle at 80% 25%, #3b82f6 0%, transparent 45%), radial-gradient(circle at 15% 85%, #1d5ca8 0%, transparent 50%)",
+              "radial-gradient(circle at 82% 22%, #3b82f6 0%, transparent 45%), radial-gradient(circle at 12% 88%, #1d5ca8 0%, transparent 50%)",
           }}
         />
         <div className="relative mx-auto grid max-w-7xl items-end gap-12 px-4 pb-16 pt-20 sm:px-6 lg:grid-cols-12 lg:px-8 lg:pb-24 lg:pt-28">
           <div className="lg:col-span-8">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue-200">
+            <p className="animate-sju-hero-1 text-xs font-bold uppercase tracking-[0.22em] text-blue-200">
               {setting.companyName}
             </p>
-            <h1 className="mt-5 text-5xl font-extrabold leading-[1.03] tracking-tight text-white sm:text-6xl lg:text-[4.5rem]">
+            <h1 className="animate-sju-hero-2 mt-5 text-5xl font-extrabold leading-[1.03] tracking-tight text-white sm:text-6xl lg:text-[4.5rem]">
               Solusi Software, Hardware &amp; Service Terpadu
             </h1>
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-blue-100/90 sm:text-lg">
+            <p className="animate-sju-hero-3 mt-6 max-w-xl text-base leading-relaxed text-blue-100/90 sm:text-lg">
               Kami membantu bisnis retail, F&amp;B, manufaktur, dan perkantoran
               berkembang lebih cepat lewat ekosistem teknologi yang stabil dan
               terintegrasi.
             </p>
-            <div className="mt-10 flex flex-wrap items-center gap-6">
+            <div className="animate-sju-hero-4 mt-10 flex flex-wrap items-center gap-6">
               <Link
                 href="/produk"
-                className="moonex-arrow-link bg-white px-7 py-4 text-xs text-brand-primary hover:bg-blue-50 hover:text-brand-primary"
+                className="moonex-arrow-link bg-white px-7 py-4 text-xs text-brand-primary transition-transform duration-300 hover:-translate-y-0.5 hover:bg-blue-50 hover:text-brand-primary"
               >
                 Jelajahi Katalog
                 <ArrowDiag className="h-3.5 w-3.5" />
@@ -75,8 +86,8 @@ export default async function HomePage() {
             </div>
           </div>
 
-          <div className="lg:col-span-4">
-            <div className="bg-white p-6 shadow-2xl">
+          <div className="animate-sju-hero-4 lg:col-span-4">
+            <div className="animate-sju-float bg-white p-6 shadow-2xl transition-transform duration-500 hover:scale-[1.02]">
               <div className="aspect-[4/3] overflow-hidden bg-surface-muted p-4">
                 <img
                   src={setting.logoUrl}
@@ -93,10 +104,13 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* MARQUEE TICKER */}
+      <MarqueeTicker items={tickerItems} />
+
       {/* 2. MOONEX CALL-TO-COUNTER STRIP */}
-      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid items-center gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-6">
+          <Reveal direction="left" className="lg:col-span-6">
             <a
               href={buildWhatsAppUrl({
                 phone: setting.waSoftware,
@@ -106,7 +120,11 @@ export default async function HomePage() {
               rel="noopener noreferrer"
               className="group inline-flex items-center gap-5"
             >
-              <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-slate-300 text-brand-primary transition-colors group-hover:border-brand-primary group-hover:bg-brand-primary group-hover:text-white">
+              <span className="relative flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-slate-300 text-brand-primary transition-colors group-hover:border-brand-primary group-hover:bg-brand-primary group-hover:text-white">
+                <span
+                  aria-hidden="true"
+                  className="animate-sju-pulse-ring absolute inset-0 rounded-full border border-brand-accent/60"
+                />
                 <Phone className="h-6 w-6" />
               </span>
               <div>
@@ -118,12 +136,12 @@ export default async function HomePage() {
                 </span>
               </div>
             </a>
-          </div>
+          </Reveal>
 
-          <div className="grid grid-cols-3 gap-6 lg:col-span-6">
+          <Reveal delay={120} className="grid grid-cols-3 gap-6 lg:col-span-6">
             <div>
               <p className="text-4xl font-extrabold tracking-tight text-brand-primary sm:text-5xl">
-                {allProducts.length}
+                <CountUp end={allProducts.length} />
               </p>
               <p className="mt-1 text-xs font-bold uppercase tracking-[0.1em] text-ink-secondary">
                 Total Produk
@@ -131,7 +149,7 @@ export default async function HomePage() {
             </div>
             <div>
               <p className="text-4xl font-extrabold tracking-tight text-brand-primary sm:text-5xl">
-                {industries.length}
+                <CountUp end={industries.length} />
               </p>
               <p className="mt-1 text-xs font-bold uppercase tracking-[0.1em] text-ink-secondary">
                 Sektor Industri
@@ -145,7 +163,7 @@ export default async function HomePage() {
                 Dukungan Tim
               </p>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -156,21 +174,25 @@ export default async function HomePage() {
       {/* 3. MOONEX LARGE HEADING + DIAGONAL ARROW */}
       <section className="mx-auto max-w-7xl px-4 pb-16 pt-20 sm:px-6 lg:px-8 lg:pb-20 lg:pt-28">
         <div className="grid items-end gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-8">
+          <Reveal className="lg:col-span-8">
             <h2 className="moonex-heading text-4xl font-extrabold sm:text-6xl lg:text-[4.25rem]">
               Ekosistem Teknologi &amp; Solusi Bisnis
             </h2>
-          </div>
-          <div className="hidden justify-end lg:col-span-4 lg:flex">
-            <ArrowDiag className="h-20 w-20 text-brand-primary" />
-          </div>
+          </Reveal>
+          <Reveal
+            delay={150}
+            direction="left"
+            className="hidden justify-end lg:col-span-4 lg:flex"
+          >
+            <ArrowDiag className="h-20 w-20 text-brand-primary transition-transform duration-500 hover:-translate-y-2 hover:translate-x-2 hover:text-brand-accent" />
+          </Reveal>
         </div>
       </section>
 
-      {/* 4. MOONEX "WHAT WE DO" — 3 PILLAR LIST WITH HAIRLINE DIVIDERS */}
+      {/* 4. MOONEX "WHAT WE DO" — 3 PILLAR LIST WITH STAGGER REVEAL */}
       <section className="bg-surface-muted py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-14 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <Reveal className="mb-14 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-accent">
                 Apa Yang Kami Sediakan
@@ -186,7 +208,7 @@ export default async function HomePage() {
               Semua Solusi
               <ArrowDiag className="h-3.5 w-3.5" />
             </Link>
-          </div>
+          </Reveal>
 
           <div className="grid gap-12 md:grid-cols-3">
             {[
@@ -226,18 +248,27 @@ export default async function HomePage() {
                   "Maintenance & Dukungan SLA",
                 ],
               },
-            ].map((pillar) => (
-              <div key={pillar.num} className="flex flex-col">
+            ].map((pillar, i) => (
+              <Reveal
+                key={pillar.num}
+                delay={i * 110}
+                className="group flex flex-col transition-transform duration-300 hover:-translate-y-1.5"
+              >
                 <span className="text-xs font-bold uppercase tracking-[0.18em] text-brand-accent">
                   {pillar.num} / {pillar.count} Produk
                 </span>
-                <h3 className="mt-3 text-3xl font-extrabold tracking-tight text-brand-primary">
+                <h3 className="mt-3 text-3xl font-extrabold tracking-tight text-brand-primary transition-colors group-hover:text-brand-accent">
                   {pillar.title}
                 </h3>
-                <div className="my-6 h-px w-full bg-slate-300" />
+                <div className="my-6 h-px w-full bg-slate-300 transition-colors group-hover:bg-brand-accent" />
                 <ul className="flex-1 space-y-3 text-base font-medium text-ink-primary">
                   {pillar.items.map((item) => (
-                    <li key={item}>{item}</li>
+                    <li
+                      key={item}
+                      className="transition-transform duration-200 hover:translate-x-1"
+                    >
+                      {item}
+                    </li>
                   ))}
                 </ul>
                 <Link
@@ -247,7 +278,7 @@ export default async function HomePage() {
                   Lihat {pillar.title}
                   <ArrowDiag className="h-3.5 w-3.5" />
                 </Link>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -255,7 +286,7 @@ export default async function HomePage() {
 
       {/* 5. MOONEX "LATEST WORKS" — PRODUK UNGGULAN */}
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
-        <div className="mb-14 flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
+        <Reveal className="mb-14 flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
           <h2 className="moonex-heading text-4xl font-extrabold sm:text-5xl lg:text-6xl">
             Produk Unggulan
           </h2>
@@ -266,61 +297,39 @@ export default async function HomePage() {
             Semua Produk
             <ArrowDiag className="h-4 w-4" />
           </Link>
-        </div>
+        </Reveal>
 
         <div className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-          {featuredProducts.slice(0, 6).map((product) => (
-            <ProductCard key={product.id} product={product} />
+          {featuredProducts.slice(0, 6).map((product, i) => (
+            <Reveal key={product.id} delay={(i % 3) * 100}>
+              <ProductCard product={product} />
+            </Reveal>
           ))}
         </div>
       </section>
 
-      {/* 6. EKOSISTEM INDUSTRI (BLUE EDITORIAL BAND) */}
+      {/* 6. EKOSISTEM INDUSTRI (INTERACTIVE BLUE HOVER PREVIEW) */}
       <section className="bg-brand-primary py-20 text-white lg:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-14 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-blue-200">
-                Navigasi Berbasis Solusi
-              </p>
-              <h2 className="mt-3 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
-                Ekosistem Industri
-              </h2>
-            </div>
-          </div>
+          <Reveal className="mb-14">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-blue-200">
+              Navigasi Berbasis Solusi
+            </p>
+            <h2 className="mt-3 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+              Ekosistem Industri
+            </h2>
+          </Reveal>
 
-          <div className="divide-y divide-white/20 border-y border-white/20">
-            {industries.map((ind, idx) => (
-              <Link
-                key={ind.id}
-                href={`/industri/${ind.slug}`}
-                className="group grid items-center gap-6 py-8 transition-colors hover:bg-white/5 sm:px-4 md:grid-cols-12"
-              >
-                <span className="text-xs font-bold uppercase tracking-[0.16em] text-blue-200 md:col-span-1">
-                  0{idx + 1}
-                </span>
-                <h3 className="text-2xl font-bold tracking-tight text-white transition-transform duration-300 group-hover:translate-x-2 sm:text-3xl md:col-span-5">
-                  {ind.name}
-                </h3>
-                <p className="line-clamp-2 text-sm text-blue-100/80 md:col-span-4">
-                  {ind.description}
-                </p>
-                <div className="flex items-center justify-between md:col-span-2 md:justify-end md:gap-4">
-                  <span className="text-xs font-bold uppercase tracking-[0.12em] text-blue-200">
-                    {ind._count?.products ?? 0} Solusi
-                  </span>
-                  <ArrowDiag className="h-5 w-5 text-white transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1" />
-                </div>
-              </Link>
-            ))}
-          </div>
+          <Reveal delay={100}>
+            <IndustryInteractiveList industries={industries} />
+          </Reveal>
         </div>
       </section>
 
       {/* 7. INFO, BERITA & EVENT */}
       {posts.length > 0 && (
         <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
-          <div className="mb-14 flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
+          <Reveal className="mb-14 flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
             <h2 className="moonex-heading text-4xl font-extrabold sm:text-5xl">
               Info &amp; Event
             </h2>
@@ -331,40 +340,41 @@ export default async function HomePage() {
               Semua Artikel
               <ArrowDiag className="h-4 w-4" />
             </Link>
-          </div>
+          </Reveal>
 
           <div className="grid gap-8 md:grid-cols-3">
-            {posts.slice(0, 3).map((post) => (
-              <Link
-                key={post.id}
-                href={`/info/${post.slug}`}
-                className="group flex flex-col"
-              >
-                <div className="aspect-[16/10] overflow-hidden bg-surface-muted">
-                  <img
-                    src={
-                      post.imageUrl ||
-                      "https://fnmtgacuwoldcexbzumr.supabase.co/storage/v1/object/public/catalog/posts/post-1.png"
-                    }
-                    alt={post.title}
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                </div>
-                <div className="flex flex-1 flex-col border-b border-slate-200 pb-6 pt-5 transition-colors group-hover:border-brand-accent">
-                  <div className="flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.14em]">
-                    <span className="text-brand-accent">{post.category}</span>
-                    <span className="text-slate-300">/</span>
-                    <span className="text-ink-secondary">
-                      {post.eventDate
-                        ? formatDateID(post.eventDate)
-                        : formatDateID(post.createdAt)}
-                    </span>
+            {posts.slice(0, 3).map((post, i) => (
+              <Reveal key={post.id} delay={i * 110}>
+                <Link
+                  href={`/info/${post.slug}`}
+                  className="group flex h-full flex-col"
+                >
+                  <div className="aspect-[16/10] overflow-hidden bg-surface-muted">
+                    <img
+                      src={
+                        post.imageUrl ||
+                        "https://fnmtgacuwoldcexbzumr.supabase.co/storage/v1/object/public/catalog/posts/post-1.png"
+                      }
+                      alt={post.title}
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
                   </div>
-                  <h3 className="mt-3 line-clamp-2 text-xl font-bold leading-snug text-ink-primary group-hover:text-brand-primary">
-                    {post.title}
-                  </h3>
-                </div>
-              </Link>
+                  <div className="flex flex-1 flex-col border-b border-slate-200 pb-6 pt-5 transition-colors group-hover:border-brand-accent">
+                    <div className="flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.14em]">
+                      <span className="text-brand-accent">{post.category}</span>
+                      <span className="text-slate-300">/</span>
+                      <span className="text-ink-secondary">
+                        {post.eventDate
+                          ? formatDateID(post.eventDate)
+                          : formatDateID(post.createdAt)}
+                      </span>
+                    </div>
+                    <h3 className="mt-3 line-clamp-2 text-xl font-bold leading-snug text-ink-primary transition-colors group-hover:text-brand-primary">
+                      {post.title}
+                    </h3>
+                  </div>
+                </Link>
+              </Reveal>
             ))}
           </div>
         </section>

@@ -5,6 +5,8 @@ import { getIndustries, getSetting } from "@/lib/data";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
+import { CustomCursor } from "@/components/motion/CustomCursor";
+import { ScrollProgress } from "@/components/motion/ScrollProgress";
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -39,6 +41,8 @@ export default async function RootLayout({
   return (
     <html lang="id" className={plusJakarta.variable}>
       <body className="flex min-h-screen flex-col font-sans">
+        <ScrollProgress />
+        <CustomCursor />
         <SiteHeader
           companyName={setting.companyName}
           logoUrl={setting.logoUrl}

@@ -60,3 +60,97 @@
 .logo-blend {
   mix-blend-mode: multiply;
 }
+
+/* Moonex-inspired Motion & Keyframes (Blue Edition) */
+@keyframes sju-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes sju-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes sju-pulse-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+@keyframes sju-hero-fade-up {
+  0% {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-sju-marquee {
+  display: flex;
+  width: max-content;
+  animation: sju-marquee 28s linear infinite;
+}
+
+.animate-sju-marquee:hover {
+  animation-play-state: paused;
+}
+
+.animate-sju-float {
+  animation: sju-float 6s ease-in-out infinite;
+}
+
+.animate-sju-pulse-ring {
+  animation: sju-pulse-ring 2.2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+.animate-sju-hero-1 {
+  animation: sju-hero-fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both;
+}
+
+.animate-sju-hero-2 {
+  animation: sju-hero-fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both;
+}
+
+.animate-sju-hero-3 {
+  animation: sju-hero-fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+}
+
+.animate-sju-hero-4 {
+  animation: sju-hero-fade-up 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.42s both;
+}
+
+@media (pointer: fine) {
+  .sju-custom-cursor-active a,
+  .sju-custom-cursor-active button {
+    cursor: pointer;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-sju-marquee,
+  .animate-sju-float,
+  .animate-sju-pulse-ring,
+  .animate-sju-hero-1,
+  .animate-sju-hero-2,
+  .animate-sju-hero-3,
+  .animate-sju-hero-4 {
+    animation: none !important;
+  }
+}
