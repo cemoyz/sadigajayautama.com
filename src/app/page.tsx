@@ -28,9 +28,10 @@ export default async function HomePage() {
   );
 
   const featuredProducts = allProducts.filter((p) => p.isFeatured);
-  const softwareCount = allProducts.filter((p) => p.type === "SOFTWARE").length;
-  const hardwareCount = allProducts.filter((p) => p.type === "HARDWARE").length;
-  const serviceCount = allProducts.filter((p) => p.type === "SERVICE").length;
+  const elektronikInd = industries.find((i) =>
+    i.slug.includes("elektronik")
+  );
+  const mebelerInd = industries.find((i) => i.slug.includes("mebeler"));
 
   const tickerItems = [
     "Elektronik & Perangkat IT",
@@ -188,7 +189,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 4. MOONEX "WHAT WE DO" — 3 PILLAR LIST WITH STAGGER REVEAL */}
+      {/* 4. MOONEX "WHAT WE DO" — 2 PILAR UTAMA (ELEKTRONIK & MEBELER) */}
       <section className="bg-surface-muted py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal className="mb-14 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -197,54 +198,44 @@ export default async function HomePage() {
                 Apa Yang Kami Sediakan
               </p>
               <h2 className="moonex-heading mt-3 text-4xl font-extrabold sm:text-5xl">
-                3 Pilar Solusi
+                Elektronik &amp; Mebeler
               </h2>
             </div>
             <Link
               href="/produk"
               className="moonex-arrow-link text-xs text-brand-primary"
             >
-              Semua Solusi
+              Semua Produk
               <ArrowDiag className="h-3.5 w-3.5" />
             </Link>
           </Reveal>
 
-          <div className="grid gap-12 md:grid-cols-3">
+          <div className="grid gap-12 md:grid-cols-2">
             {[
               {
                 num: "01",
-                title: "Software",
-                count: softwareCount,
-                href: "/produk?type=SOFTWARE",
+                title: "Elektronik & IT",
+                count: elektronikInd?._count?.products ?? 0,
+                href: elektronikInd
+                  ? `/industri/${elektronikInd.slug}`
+                  : "/produk",
                 items: [
-                  "POS Cloud Multi-Cabang",
-                  "WMS & Manajemen Stok",
-                  "Pelaporan Keuangan Real-time",
-                  "Integrasi API & Mobile",
+                  "Laptop HP Core i5 & ASUS Vivobook 14",
+                  "PC All-in-One Lenovo Ryzen 5 & Core i7",
+                  "Interactive Flat Panel 75 inch 4K UHD",
+                  "Garansi Resmi & Siap Pengadaan Sekolah",
                 ],
               },
               {
                 num: "02",
-                title: "Hardware",
-                count: hardwareCount,
-                href: "/produk?type=HARDWARE",
+                title: "Mebeler Sekolah & Asrama",
+                count: mebelerInd?._count?.products ?? 0,
+                href: mebelerInd ? `/industri/${mebelerInd.slug}` : "/produk",
                 items: [
-                  "Thermal Printer 80mm",
-                  "Barcode Scanner 1D / 2D",
-                  "Terminal POS All-in-One",
-                  "Garansi Resmi & Ready Stock",
-                ],
-              },
-              {
-                num: "03",
-                title: "Service",
-                count: serviceCount,
-                href: "/produk?type=SERVICE",
-                items: [
-                  "Implementasi & Setup Sistem",
-                  "Migrasi Data Operasional",
-                  "Training Tim & Kasir",
-                  "Maintenance & Dukungan SLA",
+                  "Set Meja Kursi TK/PAUD, SD, SMP & SMA",
+                  "Meja Kursi Type A & B (Al Battar & Mega Mahakam)",
+                  "Lemari Arsip Kaca Type LA-01 s/d LA-03",
+                  "Ranjang Susun Asrama & Lemari Santri",
                 ],
               },
             ].map((pillar, i) => (
