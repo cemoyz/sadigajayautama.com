@@ -300,7 +300,7 @@ export default async function HomePage() {
         </Reveal>
 
         <div className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-          {featuredProducts.slice(0, 6).map((product, i) => (
+          {featuredProducts.map((product, i) => (
             <Reveal key={product.id} delay={(i % 3) * 100}>
               <ProductCard product={product} />
             </Reveal>

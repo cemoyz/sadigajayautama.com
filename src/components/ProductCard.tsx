@@ -21,14 +21,14 @@ export function ProductCard({ product }: ProductCardProps) {
       className="group flex h-full flex-col bg-white"
     >
       {/* Moonex Editorial Sharp Image Frame */}
-      <div className="relative aspect-[4/3] w-full overflow-hidden bg-surface-muted">
+      <div className="relative aspect-[4/3] w-full overflow-hidden border border-slate-100 bg-white">
         <img
           src={
             product.imageUrl ||
             "https://fnmtgacuwoldcexbzumr.supabase.co/storage/v1/object/public/catalog/products/work-1.png"
           }
           alt={product.name}
-          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+          className="h-full w-full object-contain p-3 transition-transform duration-700 ease-out group-hover:scale-105"
         />
         <div className="absolute inset-0 bg-brand-primary/0 transition-colors duration-300 group-hover:bg-brand-primary/15" />
         {product.isFeatured && (
