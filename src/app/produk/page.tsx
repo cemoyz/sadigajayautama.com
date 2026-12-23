@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
 export const metadata = {
   title: "Katalog Produk",
   description:
-    "Jelajahi seluruh produk Software, Hardware, dan Service dari CV. SADIGA JAYA UTAMA.",
+    "Jelajahi seluruh produk Elektronik dan Mebeler dari CV. SADIGA JAYA UTAMA.",
 };
 
 const TABS: Array<{ key: "ALL" | ProductType; label: string }> = [
@@ -69,8 +69,8 @@ export default async function ProdukPage({
           Produk &amp; Solusi
         </h1>
         <p className="mt-2 max-w-2xl text-sm text-ink-secondary sm:text-base">
-          Temukan kombinasi Software, Hardware, dan Service yang tepat sesuai
-          kebutuhan sektor industri bisnis Anda.
+          Temukan pilihan produk Elektronik dan Mebeler terbaik sesuai
+          kebutuhan sekolah, asrama, dan instansi Anda.
         </p>
       </div>
 

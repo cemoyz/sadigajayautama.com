@@ -71,8 +71,8 @@ export function SiteFooter({ setting, industries }: SiteFooterProps) {
               </span>
             </Link>
             <p className="text-sm leading-relaxed text-ink-secondary">
-              Partner solusi ekosistem Software, Hardware, dan Service untuk
-              berbagai sektor industri di Indonesia.
+              Partner penyedia solusi Elektronik dan Mebeler berkualitas untuk
+              sekolah, asrama, instansi, dan perkantoran di Indonesia.
             </p>
           </div>
 
@@ -170,7 +170,7 @@ export function SiteFooter({ setting, industries }: SiteFooterProps) {
           <p>
             © {new Date().getFullYear()} {setting.companyName}
           </p>
-          <p>Software • Hardware • Service</p>
+          <p>Elektronik &amp; Mebeler</p>
         </div>
       </div>
     </footer>

@@ -43,7 +43,7 @@ export function SiteHeader({
               {companyName}
             </span>
             <span className="mt-1 block text-[10px] font-semibold uppercase tracking-[0.18em] text-brand-accent">
-              Software • Hardware • Service
+              Elektronik &amp; Mebeler
             </span>
           </div>
         </Link>

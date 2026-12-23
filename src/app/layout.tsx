@@ -18,11 +18,11 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: {
-    default: "CV. SADIGA JAYA UTAMA | Katalog Software, Hardware & Service",
+    default: "CV. SADIGA JAYA UTAMA | Katalog Elektronik & Mebeler",
     template: "%s | CV. SADIGA JAYA UTAMA",
   },
   description:
-    "Katalog dinamis ekosistem Software, Hardware, dan Service dari CV. SADIGA JAYA UTAMA untuk solusi retail, F&B, manufaktur, dan perkantoran.",
+    "Katalog dinamis produk Elektronik dan Mebeler dari CV. SADIGA JAYA UTAMA untuk kebutuhan sekolah, asrama, instansi, dan perkantoran.",
   icons: {
     icon: "https://fnmtgacuwoldcexbzumr.supabase.co/storage/v1/object/public/catalog/branding/logo-sadiga.jpg",
   },

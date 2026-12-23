@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 export const metadata = {
   title: "Kontak",
   description:
-    "Hubungi tim CV. SADIGA JAYA UTAMA untuk konsultasi solusi Software, Hardware, dan Service.",
+    "Hubungi tim CV. SADIGA JAYA UTAMA untuk konsultasi produk Elektronik dan Mebeler.",
 };
 
 export default async function KontakPage() {

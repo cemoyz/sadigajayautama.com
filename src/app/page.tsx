@@ -33,9 +33,9 @@ export default async function HomePage() {
   const serviceCount = allProducts.filter((p) => p.type === "SERVICE").length;
 
   const tickerItems = [
-    "Software Enterprise",
-    "Hardware Resmi",
-    "Service & Implementasi",
+    "Elektronik & Perangkat IT",
+    "Mebeler Sekolah & Asrama",
+    "Pengadaan Instansi",
     ...industries.map((i) => i.name),
   ];
 
@@ -56,12 +56,11 @@ export default async function HomePage() {
               {setting.companyName}
             </p>
             <h1 className="animate-sju-hero-2 mt-5 text-5xl font-extrabold leading-[1.03] tracking-tight text-white sm:text-6xl lg:text-[4.5rem]">
-              Solusi Software, Hardware &amp; Service Terpadu
+              Solusi Elektronik &amp; Mebeler Terpadu
             </h1>
             <p className="animate-sju-hero-3 mt-6 max-w-xl text-base leading-relaxed text-blue-100/90 sm:text-lg">
-              Kami membantu bisnis retail, F&amp;B, manufaktur, dan perkantoran
-              berkembang lebih cepat lewat ekosistem teknologi yang stabil dan
-              terintegrasi.
+              Kami membantu sekolah, asrama, instansi, dan perkantoran memenuhi
+              kebutuhan perangkat elektronik serta mebeler berkualitas tinggi.
             </p>
             <div className="animate-sju-hero-4 mt-10 flex flex-wrap items-center gap-6">
               <Link
