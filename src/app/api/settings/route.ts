@@ -20,7 +20,7 @@ export async function PUT(req: Request) {
     const companyName = String(body.companyName || "CV. SADIGA JAYA UTAMA").trim();
     const logoUrl = String(
       body.logoUrl ||
-      "https://fnmtgacuwoldcexbzumr.supabase.co/storage/v1/object/public/catalog/branding/logo-sadiga.jpg"
+      "https://fnmtgacuwoldcexbzumr.supabase.co/storage/v1/object/public/catalog/branding/logo-sadiga.png"
     ).trim();
     const waSoftware = sanitizePhone(String(body.waSoftware || ""));
     const waHardware = sanitizePhone(String(body.waHardware || ""));

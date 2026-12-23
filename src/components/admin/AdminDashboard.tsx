@@ -810,7 +810,7 @@ export function AdminDashboard({
                   >
                     <div className="flex items-center gap-4">
                       <img
-                        src={p.imageUrl || "https://fnmtgacuwoldcexbzumr.supabase.co/storage/v1/object/public/catalog/branding/logo-sadiga.jpg"}
+                        src={p.imageUrl || "https://fnmtgacuwoldcexbzumr.supabase.co/storage/v1/object/public/catalog/branding/logo-sadiga.png"}
                         alt={p.name}
                         className="h-16 w-20 rounded-xl border border-slate-100 bg-white object-contain p-1"
                       />

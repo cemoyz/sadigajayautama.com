@@ -7,7 +7,7 @@ export const siteConfigSeed = {
   id: 1,
   companyName: "CV. SADIGA JAYA UTAMA",
   logoUrl:
-    "https://fnmtgacuwoldcexbzumr.supabase.co/storage/v1/object/public/catalog/branding/logo-sadiga.jpg",
+    "https://fnmtgacuwoldcexbzumr.supabase.co/storage/v1/object/public/catalog/branding/logo-sadiga.png",
   waSoftware: "6281234567890",
   waHardware: "6281234567891",
   email: "info@sadigajayautama.com",

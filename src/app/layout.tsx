@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   description:
     "Katalog dinamis produk Elektronik dan Mebeler dari CV. SADIGA JAYA UTAMA untuk kebutuhan sekolah, asrama, instansi, dan perkantoran.",
   icons: {
-    icon: "https://fnmtgacuwoldcexbzumr.supabase.co/storage/v1/object/public/catalog/branding/logo-sadiga.jpg",
+    icon: "https://fnmtgacuwoldcexbzumr.supabase.co/storage/v1/object/public/catalog/branding/favicon.png",
   },
 };
 

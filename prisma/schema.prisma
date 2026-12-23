@@ -58,7 +58,7 @@ model Post {
 model Setting {
   id          Int    @id @default(1)
   companyName String @default("CV. SADIGA JAYA UTAMA")
-  logoUrl     String @default("https://fnmtgacuwoldcexbzumr.supabase.co/storage/v1/object/public/catalog/branding/logo-sadiga.jpg")
+  logoUrl     String @default("https://fnmtgacuwoldcexbzumr.supabase.co/storage/v1/object/public/catalog/branding/logo-sadiga.png")
   waSoftware  String // Format: 628xxxxxxxxxx
   waHardware  String // Format: 628xxxxxxxxxx
   email       String @default("info@sadigajayautama.com")
