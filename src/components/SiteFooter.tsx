@@ -98,6 +98,11 @@ export function SiteFooter({ setting, industries }: SiteFooterProps) {
                 </Link>
               </li>
               <li>
+                <Link href="/legalitas" className="hover:text-brand-accent">
+                  Legalitas Perusahaan
+                </Link>
+              </li>
+              <li>
                 <Link href="/kontak" className="hover:text-brand-accent">
                   Kontak Kami
                 </Link>

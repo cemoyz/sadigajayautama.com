@@ -117,6 +117,16 @@ export function SiteHeader({
             Info
           </Link>
           <Link
+            href="/legalitas"
+            className={`text-xs font-bold uppercase tracking-[0.12em] transition-colors ${
+              isActive("/legalitas")
+                ? "text-brand-accent"
+                : "text-ink-primary hover:text-brand-accent"
+            }`}
+          >
+            Legalitas
+          </Link>
+          <Link
             href="/kontak"
             className={`text-xs font-bold uppercase tracking-[0.12em] transition-colors ${
               isActive("/kontak")
@@ -204,6 +214,13 @@ export function SiteHeader({
               className="px-3 py-2 text-xs font-bold uppercase tracking-[0.1em] text-ink-primary hover:bg-surface-muted"
             >
               Info
+            </Link>
+            <Link
+              href="/legalitas"
+              onClick={() => setMobileOpen(false)}
+              className="px-3 py-2 text-xs font-bold uppercase tracking-[0.1em] text-ink-primary hover:bg-surface-muted"
+            >
+              Legalitas
             </Link>
             <Link
               href="/kontak"

@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { Phone } from "lucide-react";
+import { Phone, ShieldCheck } from "lucide-react";
 import { getIndustries, getPosts, getProducts, getSetting } from "@/lib/data";
 import { ProductCard } from "@/components/ProductCard";
 import { buildWhatsAppUrl, formatDateID } from "@/lib/utils";
@@ -312,6 +312,37 @@ export default async function HomePage() {
 
           <Reveal delay={100}>
             <IndustryInteractiveList industries={industries} />
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 6.5 LEGALITAS PERUSAHAAN TRUST STRIP */}
+      <section className="border-b border-slate-200 bg-surface-muted py-14">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <Reveal className="flex flex-col items-start justify-between gap-6 border-l-4 border-brand-primary bg-white p-8 shadow-sm md:flex-row md:items-center">
+            <div className="flex items-start gap-4">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center bg-brand-light text-brand-primary">
+                <ShieldCheck className="h-6 w-6" />
+              </span>
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-accent">
+                  Legalitas Resmi
+                </p>
+                <h2 className="mt-1 text-xl font-extrabold text-brand-primary sm:text-2xl">
+                  Terdaftar Resmi Kemenkum RI
+                </h2>
+                <p className="mt-1 text-sm text-ink-secondary">
+                  SK Perubahan: <strong className="text-ink-primary">AHU-0004418-AH.01.16 Tahun 2025</strong> • Akta No. 04 (16 Januari 2025)
+                </p>
+              </div>
+            </div>
+            <Link
+              href="/legalitas"
+              className="moonex-arrow-link shrink-0 bg-brand-primary px-6 py-3.5 text-xs text-white hover:bg-brand-accent hover:text-white"
+            >
+              Lihat Dokumen
+              <ArrowDiag className="h-3.5 w-3.5" />
+            </Link>
           </Reveal>
         </div>
       </section>
