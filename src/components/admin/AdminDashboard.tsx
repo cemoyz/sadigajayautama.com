@@ -9,6 +9,7 @@ import {
   Newspaper,
   Settings,
   Users,
+  ShieldCheck,
   LogOut,
   Plus,
   Trash2,
@@ -22,6 +23,7 @@ import {
 } from "lucide-react";
 import {
   IndustryDTO,
+  LegalDocumentDTO,
   PostDTO,
   ProductDTO,
   ProductSpec,
@@ -31,7 +33,7 @@ import {
 } from "@/lib/types";
 import { PRODUCT_TYPE_LABELS, slugify } from "@/lib/utils";
 
-type TabKey = "products" | "industries" | "posts" | "users" | "settings";
+type TabKey = "products" | "industries" | "posts" | "legal" | "users" | "settings";
 
 interface AdminDashboardProps {
   adminEmail: string;
@@ -40,6 +42,7 @@ interface AdminDashboardProps {
   initialIndustries: IndustryDTO[];
   initialProducts: ProductDTO[];
   initialPosts: PostDTO[];
+  initialLegalDocs: LegalDocumentDTO[];
   initialUsers: UserDTO[];
 }
 
@@ -50,6 +53,7 @@ export function AdminDashboard({
   initialIndustries,
   initialProducts,
   initialPosts,
+  initialLegalDocs,
   initialUsers,
 }: AdminDashboardProps) {
   const router = useRouter();
@@ -58,6 +62,7 @@ export function AdminDashboard({
   const [industries, setIndustries] =
     useState<IndustryDTO[]>(initialIndustries);
   const [posts, setPosts] = useState<PostDTO[]>(initialPosts);
+  const [legalDocs, setLegalDocs] = useState<LegalDocumentDTO[]>(initialLegalDocs);
   const [users, setUsers] = useState<UserDTO[]>(initialUsers);
   const [setting, setSetting] = useState<SettingDTO>(initialSetting);
   const [toast, setToast] = useState<{
@@ -286,6 +291,54 @@ export function AdminDashboard({
     notify("ok", "Artikel berhasil dihapus.");
   };
 
+  // --- Legal Document Form State ---
+  const emptyLegal = {
+    id: "",
+    code: "01",
+    badge: "Dokumen Resmi",
+    title: "",
+    subtitle: "",
+    issuedDate: "",
+    notary: "",
+    pages: "",
+    size: "",
+    description: "",
+    fileUrl: "",
+    filename: "",
+    sortOrder: 0,
+    isActive: true,
+  };
+  const [legalForm, setLegalForm] = useState(emptyLegal);
+
+  const saveLegalDoc = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const res = await fetch("/api/legal", {
+      method: legalForm.id ? "PUT" : "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(legalForm),
+    });
+    const json = await res.json();
+    if (!res.ok)
+      return notify("err", json.error || "Gagal menyimpan dokumen legalitas.");
+    const listRes = await fetch("/api/legal");
+    const listJson = await listRes.json();
+    setLegalDocs(listJson.data || []);
+    setLegalForm(emptyLegal);
+    notify("ok", "Dokumen legalitas berhasil disimpan.");
+  };
+
+  const deleteLegalDoc = async (id: string) => {
+    if (!confirm("Hapus dokumen legalitas ini?")) return;
+    const res = await fetch(`/api/legal?id=${encodeURIComponent(id)}`, {
+      method: "DELETE",
+    });
+    const json = await res.json();
+    if (!res.ok)
+      return notify("err", json.error || "Gagal menghapus dokumen legalitas.");
+    setLegalDocs((prev) => prev.filter((d) => d.id !== id));
+    notify("ok", "Dokumen legalitas berhasil dihapus.");
+  };
+
   // --- User Form State ---
   const emptyUser = {
     id: "",
@@ -406,6 +459,7 @@ export function AdminDashboard({
             { key: "products" as TabKey, label: `Produk (${products.length})`, icon: Package },
             { key: "industries" as TabKey, label: `Industri (${industries.length})`, icon: Layers },
             { key: "posts" as TabKey, label: `Info / Post (${posts.length})`, icon: Newspaper },
+            { key: "legal" as TabKey, label: `Legalitas (${legalDocs.length})`, icon: ShieldCheck },
             { key: "users" as TabKey, label: `Users (${users.length})`, icon: Users },
             { key: "settings" as TabKey, label: "Pengaturan", icon: Settings },
           ].map(({ key, label, icon: Icon }) => (
@@ -1125,6 +1179,347 @@ export function AdminDashboard({
                   </div>
                 </div>
               ))}
+            </div>
+          </div>
+        )}
+
+        {/* LEGALITAS TAB */}
+        {tab === "legal" && (
+          <div className="space-y-6">
+            {/* Editable Legalitas Page Texts */}
+            <form
+              onSubmit={saveSetting}
+              className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+            >
+              <div className="mb-4 flex items-center justify-between">
+                <h2 className="text-lg font-extrabold text-brand-primary">
+                  Teks Halaman Legalitas
+                </h2>
+                <button
+                  type="submit"
+                  className="rounded-xl bg-brand-primary px-5 py-2 text-xs font-bold text-white hover:bg-brand-accent"
+                >
+                  Simpan Teks
+                </button>
+              </div>
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <div>
+                  <label className="mb-1 block text-xs font-bold text-ink-secondary">
+                    Judul Halaman
+                  </label>
+                  <input
+                    required
+                    value={setting.legalTitle}
+                    onChange={(e) =>
+                      setSetting({ ...setting, legalTitle: e.target.value })
+                    }
+                    className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block text-xs font-bold text-ink-secondary">
+                    Nomor AHU (Summary)
+                  </label>
+                  <input
+                    value={setting.legalAhuNo}
+                    onChange={(e) =>
+                      setSetting({ ...setting, legalAhuNo: e.target.value })
+                    }
+                    className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block text-xs font-bold text-ink-secondary">
+                    Dasar Akta (Summary)
+                  </label>
+                  <input
+                    value={setting.legalAktaNo}
+                    onChange={(e) =>
+                      setSetting({ ...setting, legalAktaNo: e.target.value })
+                    }
+                    className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block text-xs font-bold text-ink-secondary">
+                    Kedudukan Notaris
+                  </label>
+                  <input
+                    value={setting.legalNotary}
+                    onChange={(e) =>
+                      setSetting({ ...setting, legalNotary: e.target.value })
+                    }
+                    className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
+                  />
+                </div>
+                <div className="sm:col-span-2">
+                  <label className="mb-1 block text-xs font-bold text-ink-secondary">
+                    Deskripsi Header Legalitas
+                  </label>
+                  <input
+                    value={setting.legalSubtitle}
+                    onChange={(e) =>
+                      setSetting({ ...setting, legalSubtitle: e.target.value })
+                    }
+                    className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
+                  />
+                </div>
+              </div>
+            </form>
+
+            {/* Legal Documents CRUD */}
+            <div className="grid gap-6 lg:grid-cols-12">
+              <form
+                onSubmit={saveLegalDoc}
+                className="space-y-3 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-5"
+              >
+                <div className="flex items-center justify-between">
+                  <h2 className="text-lg font-extrabold text-brand-primary">
+                    {legalForm.id ? "Edit Dokumen" : "Tambah Dokumen PDF"}
+                  </h2>
+                  {legalForm.id && (
+                    <button
+                      type="button"
+                      onClick={() => setLegalForm(emptyLegal)}
+                      className="text-xs font-semibold text-ink-secondary hover:text-brand-primary"
+                    >
+                      Batal
+                    </button>
+                  )}
+                </div>
+
+                <div className="grid grid-cols-3 gap-2">
+                  <input
+                    placeholder="Kode (01)"
+                    value={legalForm.code}
+                    onChange={(e) =>
+                      setLegalForm({ ...legalForm, code: e.target.value })
+                    }
+                    className="rounded-lg border border-slate-200 px-3 py-2 text-sm"
+                  />
+                  <input
+                    placeholder="Badge (Kemenkum RI)"
+                    value={legalForm.badge}
+                    onChange={(e) =>
+                      setLegalForm({ ...legalForm, badge: e.target.value })
+                    }
+                    className="col-span-2 rounded-lg border border-slate-200 px-3 py-2 text-sm"
+                  />
+                </div>
+
+                <input
+                  required
+                  placeholder="Judul Dokumen"
+                  value={legalForm.title}
+                  onChange={(e) =>
+                    setLegalForm({ ...legalForm, title: e.target.value })
+                  }
+                  className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
+                />
+                <input
+                  placeholder="Subjudul / Nomor Surat"
+                  value={legalForm.subtitle}
+                  onChange={(e) =>
+                    setLegalForm({ ...legalForm, subtitle: e.target.value })
+                  }
+                  className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
+                />
+                <div className="grid grid-cols-2 gap-2">
+                  <input
+                    placeholder="Tanggal Terbit"
+                    value={legalForm.issuedDate}
+                    onChange={(e) =>
+                      setLegalForm({ ...legalForm, issuedDate: e.target.value })
+                    }
+                    className="rounded-lg border border-slate-200 px-3 py-2 text-sm"
+                  />
+                  <input
+                    type="number"
+                    placeholder="Urutan"
+                    value={legalForm.sortOrder}
+                    onChange={(e) =>
+                      setLegalForm({
+                        ...legalForm,
+                        sortOrder: Number(e.target.value),
+                      })
+                    }
+                    className="rounded-lg border border-slate-200 px-3 py-2 text-sm"
+                  />
+                </div>
+                <input
+                  placeholder="Notaris / Penerbit"
+                  value={legalForm.notary}
+                  onChange={(e) =>
+                    setLegalForm({ ...legalForm, notary: e.target.value })
+                  }
+                  className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
+                />
+                <div className="grid grid-cols-2 gap-2">
+                  <input
+                    placeholder="Jml Halaman (1 Halaman)"
+                    value={legalForm.pages}
+                    onChange={(e) =>
+                      setLegalForm({ ...legalForm, pages: e.target.value })
+                    }
+                    className="rounded-lg border border-slate-200 px-3 py-2 text-sm"
+                  />
+                  <input
+                    placeholder="Ukuran (±80 KB)"
+                    value={legalForm.size}
+                    onChange={(e) =>
+                      setLegalForm({ ...legalForm, size: e.target.value })
+                    }
+                    className="rounded-lg border border-slate-200 px-3 py-2 text-sm"
+                  />
+                </div>
+                <textarea
+                  rows={3}
+                  placeholder="Deskripsi dokumen..."
+                  value={legalForm.description}
+                  onChange={(e) =>
+                    setLegalForm({ ...legalForm, description: e.target.value })
+                  }
+                  className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
+                />
+                <div>
+                  <label className="mb-1 block text-xs font-bold text-ink-secondary">
+                    File PDF (URL atau Upload Supabase Storage)
+                  </label>
+                  <div className="flex gap-2">
+                    <input
+                      required
+                      placeholder="https://.../dokumen.pdf"
+                      value={legalForm.fileUrl}
+                      onChange={(e) =>
+                        setLegalForm({ ...legalForm, fileUrl: e.target.value })
+                      }
+                      className="flex-1 rounded-lg border border-slate-200 px-3 py-2 text-sm"
+                    />
+                    <label className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-slate-200 bg-surface-muted px-3 py-2 text-xs font-semibold hover:bg-brand-light">
+                      <Upload className="h-4 w-4" />
+                      <input
+                        type="file"
+                        accept="application/pdf"
+                        className="hidden"
+                        onChange={async (e) => {
+                          const f = e.target.files?.[0];
+                          if (!f) return;
+                          const url = await uploadFile(f, "legal");
+                          if (url) {
+                            const kb = f.size / 1024;
+                            const sizeText =
+                              kb >= 1024
+                                ? `±${(kb / 1024).toFixed(1)} MB`
+                                : `±${Math.round(kb)} KB`;
+                            setLegalForm({
+                              ...legalForm,
+                              fileUrl: url,
+                              filename: f.name,
+                              size: legalForm.size || sizeText,
+                            });
+                          }
+                        }}
+                      />
+                    </label>
+                  </div>
+                </div>
+                <label className="flex cursor-pointer items-center gap-2 text-sm font-semibold text-ink-primary">
+                  <input
+                    type="checkbox"
+                    checked={legalForm.isActive}
+                    onChange={(e) =>
+                      setLegalForm({ ...legalForm, isActive: e.target.checked })
+                    }
+                  />
+                  Tampilkan di halaman /legalitas
+                </label>
+                <button
+                  type="submit"
+                  className="w-full rounded-xl bg-brand-primary py-2.5 text-sm font-bold text-white hover:bg-brand-accent"
+                >
+                  {legalForm.id ? "Perbarui Dokumen" : "Simpan Dokumen"}
+                </button>
+              </form>
+
+              <div className="space-y-3 lg:col-span-7">
+                {legalDocs.length === 0 ? (
+                  <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-ink-secondary">
+                    Belum ada dokumen legalitas.
+                  </div>
+                ) : (
+                  legalDocs.map((doc) => (
+                    <div
+                      key={doc.id}
+                      className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:flex-row sm:items-center"
+                    >
+                      <div>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="rounded-full bg-brand-light px-2 py-0.5 text-[10px] font-bold text-brand-primary">
+                            {doc.code} • {doc.badge}
+                          </span>
+                          <span
+                            className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                              doc.isActive
+                                ? "bg-emerald-50 text-emerald-700"
+                                : "bg-slate-100 text-slate-500"
+                            }`}
+                          >
+                            {doc.isActive ? "Aktif" : "Disembunyikan"}
+                          </span>
+                        </div>
+                        <h3 className="mt-1 text-sm font-bold text-ink-primary">
+                          {doc.title}
+                        </h3>
+                        <p className="text-xs text-ink-secondary">
+                          {doc.subtitle} • {doc.issuedDate}
+                        </p>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <a
+                          href={doc.fileUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="rounded-lg border border-slate-200 p-2 text-ink-secondary hover:border-brand-accent hover:text-brand-primary"
+                          title="Buka PDF"
+                        >
+                          <ExternalLink className="h-4 w-4" />
+                        </a>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setLegalForm({
+                              id: doc.id,
+                              code: doc.code,
+                              badge: doc.badge,
+                              title: doc.title,
+                              subtitle: doc.subtitle,
+                              issuedDate: doc.issuedDate,
+                              notary: doc.notary || "",
+                              pages: doc.pages || "",
+                              size: doc.size || "",
+                              description: doc.description,
+                              fileUrl: doc.fileUrl,
+                              filename: doc.filename || "",
+                              sortOrder: doc.sortOrder,
+                              isActive: doc.isActive,
+                            })
+                          }
+                          className="rounded-lg border border-slate-200 p-2 text-ink-secondary hover:border-brand-accent hover:text-brand-primary"
+                        >
+                          <Pencil className="h-4 w-4" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => deleteLegalDoc(doc.id)}
+                          className="rounded-lg border border-slate-200 p-2 text-ink-secondary hover:border-red-300 hover:text-red-600"
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </button>
+                      </div>
+                    </div>
+                  ))
+                )}
+              </div>
             </div>
           </div>
         )}

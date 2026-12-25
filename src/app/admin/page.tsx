@@ -1,7 +1,13 @@
 import React from "react";
 import { redirect } from "next/navigation";
 import { getAdminSession } from "@/lib/auth";
-import { getIndustries, getPosts, getProducts, getSetting } from "@/lib/data";
+import {
+  getIndustries,
+  getLegalDocuments,
+  getPosts,
+  getProducts,
+  getSetting,
+} from "@/lib/data";
 import { prisma } from "@/lib/prisma";
 import { AdminDashboard } from "@/components/admin/AdminDashboard";
 
@@ -17,12 +23,13 @@ export default async function AdminPage() {
     redirect("/login");
   }
 
-  const [{ data: setting }, industries, products, posts, userRows] =
+  const [{ data: setting }, industries, products, posts, legalDocs, userRows] =
     await Promise.all([
       getSetting(),
       getIndustries(),
       getProducts(),
       getPosts(),
+      getLegalDocuments(false),
       prisma.user.findMany({
         orderBy: { createdAt: "desc" },
         select: {
@@ -49,6 +56,7 @@ export default async function AdminPage() {
       initialIndustries={industries}
       initialProducts={products}
       initialPosts={posts}
+      initialLegalDocs={legalDocs}
       initialUsers={users}
     />
   );

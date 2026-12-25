@@ -332,7 +332,7 @@ export default async function HomePage() {
                   Terdaftar Resmi Kemenkum RI
                 </h2>
                 <p className="mt-1 text-sm text-ink-secondary">
-                  SK Perubahan: <strong className="text-ink-primary">AHU-0004418-AH.01.16 Tahun 2025</strong> • Akta No. 04 (16 Januari 2025)
+                  SK Perubahan: <strong className="text-ink-primary">{setting.legalAhuNo || "-"}</strong> • {setting.legalAktaNo || "-"}
                 </p>
               </div>
             </div>

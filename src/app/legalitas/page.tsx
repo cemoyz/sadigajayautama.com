@@ -10,7 +10,7 @@ import {
   MapPin,
   MessageCircle,
 } from "lucide-react";
-import { getSetting } from "@/lib/data";
+import { getLegalDocuments, getSetting } from "@/lib/data";
 import { buildWhatsAppUrl } from "@/lib/utils";
 import { Reveal } from "@/components/motion/Reveal";
 
@@ -19,44 +19,14 @@ export const dynamic = "force-dynamic";
 export const metadata = {
   title: "Legalitas Perusahaan",
   description:
-    "Dokumen legalitas resmi CV. SADIGA JAYA UTAMA: Surat Keterangan Pendaftaran Perubahan AHU-0004418-AH.01.16 Tahun 2025 dan Akta Perubahan Nomor 04 (16 Januari 2025).",
+    "Dokumen legalitas resmi CV. SADIGA JAYA UTAMA untuk kebutuhan verifikasi vendor dan administrasi pengadaan.",
 };
 
-const LEGAL_DOCUMENTS = [
-  {
-    id: "sk-ahu",
-    code: "01",
-    badge: "Kemenkum RI • AHU",
-    title: "Surat Keterangan Pendaftaran Perubahan",
-    subtitle: "Nomor: AHU-0004418-AH.01.16 Tahun 2025",
-    issuedDate: "04 Februari 2025",
-    notary: "Galang Hilpatansyah S.H., M.Kn. (Kab. Garut)",
-    pages: "1 Halaman",
-    size: "±80 KB",
-    description:
-      "Surat keterangan resmi dari Direktorat Jenderal Administrasi Hukum Umum, Kementerian Hukum Republik Indonesia, yang menyatakan bahwa pendaftaran perubahan CV. SADIGA JAYA UTAMA telah diterima dan terdaftar dalam Sistem Administrasi Badan Usaha.",
-    url: "https://fnmtgacuwoldcexbzumr.supabase.co/storage/v1/object/public/catalog/legal/sk-ahu-0004418-2025.pdf",
-    filename: "SK-AHU-0004418-AH.01.16-Tahun-2025-CV-Sadiga-Jaya-Utama.pdf",
-  },
-  {
-    id: "akta-perubahan",
-    code: "02",
-    badge: "Akta Notaris",
-    title: "Akta Perubahan CV. SADIGA JAYA UTAMA",
-    subtitle: "Akta Nomor 04 • Januari 2025",
-    issuedDate: "16 Januari 2025",
-    notary: "Galang Hilpatansyah S.H., M.Kn. (Kab. Garut)",
-    pages: "12 Halaman",
-    size: "±2,3 MB",
-    description:
-      "Salinan dokumen Akta Perubahan CV. SADIGA JAYA UTAMA Nomor 04 tanggal 16 Januari 2025 sebagai dasar hukum perubahan dan pencatatan pada Sistem Administrasi Badan Usaha.",
-    url: "https://fnmtgacuwoldcexbzumr.supabase.co/storage/v1/object/public/catalog/legal/akta-perubahan-sadiga-januari-2025.pdf",
-    filename: "Akta-Perubahan-No-04-CV-Sadiga-Jaya-Utama-Januari-2025.pdf",
-  },
-];
-
 export default async function LegalitasPage() {
-  const { data: setting } = await getSetting();
+  const [{ data: setting }, documents] = await Promise.all([
+    getSetting(),
+    getLegalDocuments(true),
+  ]);
 
   return (
     <div className="bg-white">
@@ -75,12 +45,10 @@ export default async function LegalitasPage() {
             Terdaftar Resmi Kemenkum RI
           </div>
           <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
-            Legalitas Perusahaan
+            {setting.legalTitle}
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-blue-100/90 sm:text-lg">
-            Transparansi dokumen resmi {setting.companyName} untuk kebutuhan
-            verifikasi vendor, administrasi pengadaan sekolah, instansi, dan
-            kemitraan bisnis.
+            {setting.legalSubtitle}
           </p>
         </div>
       </section>
@@ -95,7 +63,7 @@ export default async function LegalitasPage() {
                 Nomor AHU
               </p>
               <p className="mt-1 text-sm font-extrabold text-brand-primary">
-                AHU-0004418-AH.01.16 Tahun 2025
+                {setting.legalAhuNo || "-"}
               </p>
             </div>
           </div>
@@ -106,7 +74,7 @@ export default async function LegalitasPage() {
                 Dasar Akta
               </p>
               <p className="mt-1 text-sm font-extrabold text-brand-primary">
-                Akta No. 04 • 16 Januari 2025
+                {setting.legalAktaNo || "-"}
               </p>
             </div>
           </div>
@@ -117,7 +85,7 @@ export default async function LegalitasPage() {
                 Kedudukan Notaris
               </p>
               <p className="mt-1 text-sm font-extrabold text-brand-primary">
-                Kabupaten Garut, Jawa Barat
+                {setting.legalNotary || "-"}
               </p>
             </div>
           </div>
@@ -126,104 +94,121 @@ export default async function LegalitasPage() {
 
       {/* Documents List + Preview */}
       <section className="mx-auto max-w-7xl space-y-16 px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
-        {LEGAL_DOCUMENTS.map((doc, idx) => (
-          <Reveal key={doc.id} delay={idx * 100}>
-            <div className="border border-slate-200 bg-white shadow-card">
-              <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-12 lg:items-start">
-                {/* Metadata & Actions */}
-                <div className="lg:col-span-5">
-                  <div className="flex items-center gap-3">
-                    <span className="text-xs font-bold uppercase tracking-[0.18em] text-brand-accent">
-                      {doc.code}
-                    </span>
-                    <span className="h-px w-8 bg-slate-300" />
-                    <span className="bg-brand-light px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-brand-primary">
-                      {doc.badge}
-                    </span>
+        {documents.length === 0 ? (
+          <div className="border border-dashed border-slate-300 bg-surface-muted p-12 text-center text-sm text-ink-secondary">
+            Belum ada dokumen legalitas yang ditampilkan. Tambahkan melalui
+            Admin Panel → tab <strong>Legalitas</strong>.
+          </div>
+        ) : (
+          documents.map((doc, idx) => (
+            <Reveal key={doc.id} delay={idx * 100}>
+              <div className="border border-slate-200 bg-white shadow-card">
+                <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-12 lg:items-start">
+                  {/* Metadata & Actions */}
+                  <div className="lg:col-span-5">
+                    <div className="flex items-center gap-3">
+                      <span className="text-xs font-bold uppercase tracking-[0.18em] text-brand-accent">
+                        {doc.code}
+                      </span>
+                      <span className="h-px w-8 bg-slate-300" />
+                      <span className="bg-brand-light px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-brand-primary">
+                        {doc.badge}
+                      </span>
+                    </div>
+
+                    <h2 className="mt-4 text-2xl font-extrabold tracking-tight text-brand-primary sm:text-3xl">
+                      {doc.title}
+                    </h2>
+                    {doc.subtitle && (
+                      <p className="mt-1.5 text-sm font-bold text-ink-primary">
+                        {doc.subtitle}
+                      </p>
+                    )}
+                    <p className="mt-4 text-sm leading-relaxed text-ink-secondary">
+                      {doc.description}
+                    </p>
+
+                    <div className="mt-6 divide-y divide-slate-200 border-y border-slate-200 text-xs">
+                      {doc.issuedDate && (
+                        <div className="flex justify-between py-2.5">
+                          <span className="font-semibold text-ink-secondary">
+                            Tanggal Terbit
+                          </span>
+                          <span className="font-bold text-ink-primary">
+                            {doc.issuedDate}
+                          </span>
+                        </div>
+                      )}
+                      {doc.notary && (
+                        <div className="flex justify-between gap-4 py-2.5">
+                          <span className="font-semibold text-ink-secondary">
+                            Notaris
+                          </span>
+                          <span className="text-right font-bold text-ink-primary">
+                            {doc.notary}
+                          </span>
+                        </div>
+                      )}
+                      {(doc.pages || doc.size) && (
+                        <div className="flex justify-between py-2.5">
+                          <span className="font-semibold text-ink-secondary">
+                            Format / Ukuran
+                          </span>
+                          <span className="font-bold text-ink-primary">
+                            PDF
+                            {doc.pages ? ` • ${doc.pages}` : ""}
+                            {doc.size ? ` (${doc.size})` : ""}
+                          </span>
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="mt-7 flex flex-wrap gap-3">
+                      <a
+                        href={doc.fileUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 bg-brand-primary px-5 py-3 text-xs font-bold uppercase tracking-[0.1em] text-white transition-colors hover:bg-brand-accent"
+                      >
+                        <ExternalLink className="h-4 w-4" />
+                        Buka Layar Penuh
+                      </a>
+                      <a
+                        href={doc.fileUrl}
+                        download={doc.filename || `${doc.title}.pdf`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 border border-slate-300 bg-white px-5 py-3 text-xs font-bold uppercase tracking-[0.1em] text-brand-primary transition-colors hover:border-brand-accent hover:bg-brand-light"
+                      >
+                        <Download className="h-4 w-4" />
+                        Unduh PDF
+                      </a>
+                    </div>
                   </div>
 
-                  <h2 className="mt-4 text-2xl font-extrabold tracking-tight text-brand-primary sm:text-3xl">
-                    {doc.title}
-                  </h2>
-                  <p className="mt-1.5 text-sm font-bold text-ink-primary">
-                    {doc.subtitle}
-                  </p>
-                  <p className="mt-4 text-sm leading-relaxed text-ink-secondary">
-                    {doc.description}
-                  </p>
-
-                  <div className="mt-6 divide-y divide-slate-200 border-y border-slate-200 text-xs">
-                    <div className="flex justify-between py-2.5">
-                      <span className="font-semibold text-ink-secondary">
-                        Tanggal Terbit
-                      </span>
-                      <span className="font-bold text-ink-primary">
-                        {doc.issuedDate}
-                      </span>
+                  {/* Embedded PDF Preview */}
+                  <div className="lg:col-span-7">
+                    <div className="overflow-hidden border border-slate-200 bg-surface-muted">
+                      <div className="flex items-center justify-between border-b border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-semibold text-ink-secondary">
+                        <span className="inline-flex items-center gap-2">
+                          <FileText className="h-4 w-4 text-brand-primary" />
+                          Preview Dokumen PDF
+                        </span>
+                        <span>{doc.pages || "PDF"}</span>
+                      </div>
+                      <iframe
+                        src={`${doc.fileUrl}#toolbar=1&navpanes=0`}
+                        title={doc.title}
+                        className="h-[520px] w-full bg-white"
+                        loading="lazy"
+                      />
                     </div>
-                    <div className="flex justify-between gap-4 py-2.5">
-                      <span className="font-semibold text-ink-secondary">
-                        Notaris
-                      </span>
-                      <span className="text-right font-bold text-ink-primary">
-                        {doc.notary}
-                      </span>
-                    </div>
-                    <div className="flex justify-between py-2.5">
-                      <span className="font-semibold text-ink-secondary">
-                        Format / Ukuran
-                      </span>
-                      <span className="font-bold text-ink-primary">
-                        PDF • {doc.pages} ({doc.size})
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="mt-7 flex flex-wrap gap-3">
-                    <a
-                      href={doc.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 bg-brand-primary px-5 py-3 text-xs font-bold uppercase tracking-[0.1em] text-white transition-colors hover:bg-brand-accent"
-                    >
-                      <ExternalLink className="h-4 w-4" />
-                      Buka Layar Penuh
-                    </a>
-                    <a
-                      href={doc.url}
-                      download={doc.filename}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 border border-slate-300 bg-white px-5 py-3 text-xs font-bold uppercase tracking-[0.1em] text-brand-primary transition-colors hover:border-brand-accent hover:bg-brand-light"
-                    >
-                      <Download className="h-4 w-4" />
-                      Unduh PDF
-                    </a>
-                  </div>
-                </div>
-
-                {/* Embedded PDF Preview */}
-                <div className="lg:col-span-7">
-                  <div className="overflow-hidden border border-slate-200 bg-surface-muted">
-                    <div className="flex items-center justify-between border-b border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-semibold text-ink-secondary">
-                      <span className="inline-flex items-center gap-2">
-                        <FileText className="h-4 w-4 text-brand-primary" />
-                        Preview Dokumen PDF
-                      </span>
-                      <span>{doc.pages}</span>
-                    </div>
-                    <iframe
-                      src={`${doc.url}#toolbar=1&navpanes=0`}
-                      title={doc.title}
-                      className="h-[520px] w-full bg-white"
-                      loading="lazy"
-                    />
                   </div>
                 </div>
               </div>
-            </div>
-          </Reveal>
-        ))}
+            </Reveal>
+          ))
+        )}
 
         {/* Bottom CTA */}
         <Reveal>

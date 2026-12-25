@@ -56,13 +56,37 @@ model Post {
 }
 
 model Setting {
-  id          Int    @id @default(1)
-  companyName String @default("CV. SADIGA JAYA UTAMA")
-  logoUrl     String @default("https://fnmtgacuwoldcexbzumr.supabase.co/storage/v1/object/public/catalog/branding/logo-sadiga.png")
-  waSoftware  String // Format: 628xxxxxxxxxx
-  waHardware  String // Format: 628xxxxxxxxxx
-  email       String @default("info@sadigajayautama.com")
-  address     String
+  id            Int    @id @default(1)
+  companyName   String @default("CV. SADIGA JAYA UTAMA")
+  logoUrl       String @default("https://fnmtgacuwoldcexbzumr.supabase.co/storage/v1/object/public/catalog/branding/logo-sadiga.png")
+  waSoftware    String // Format: 628xxxxxxxxxx
+  waHardware    String // Format: 628xxxxxxxxxx
+  email         String @default("info@sadigajayautama.com")
+  address       String
+  legalTitle    String @default("Legalitas Perusahaan")
+  legalSubtitle String @default("Transparansi dokumen resmi untuk kebutuhan verifikasi vendor, administrasi pengadaan sekolah, instansi, dan kemitraan bisnis.")
+  legalAhuNo    String @default("AHU-0004418-AH.01.16 Tahun 2025")
+  legalAktaNo   String @default("Akta No. 04 • 16 Januari 2025")
+  legalNotary   String @default("Kabupaten Garut, Jawa Barat")
+}
+
+model LegalDocument {
+  id          String   @id @default(cuid())
+  code        String   @default("01")
+  badge       String
+  title       String
+  subtitle    String
+  issuedDate  String
+  notary      String?
+  pages       String?
+  size        String?
+  description String   @db.Text
+  fileUrl     String
+  filename    String?
+  sortOrder   Int      @default(0)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 }
 
 model User {

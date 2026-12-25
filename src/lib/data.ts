@@ -2,6 +2,7 @@ import { cache } from "react";
 import { prisma } from "./prisma";
 import {
   IndustryDTO,
+  LegalDocumentDTO,
   PostDTO,
   ProductDTO,
   ProductType,
@@ -239,4 +240,20 @@ export async function getPostBySlug(slug: string): Promise<PostDTO | null> {
     eventDate: p.eventDate ? p.eventDate.toISOString() : null,
     createdAt: p.createdAt.toISOString(),
   };
+}
+
+export async function getLegalDocuments(
+  activeOnly = false
+): Promise<LegalDocumentDTO[]> {
+  const rows = await withDbRetry(() =>
+    prisma.legalDocument.findMany({
+      where: activeOnly ? { isActive: true } : undefined,
+      orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }],
+    })
+  );
+  return rows.map((d) => ({
+    ...d,
+    createdAt: d.createdAt.toISOString(),
+    updatedAt: d.updatedAt.toISOString(),
+  }));
 }

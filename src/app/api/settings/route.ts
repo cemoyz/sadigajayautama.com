@@ -26,6 +26,14 @@ export async function PUT(req: Request) {
     const waHardware = sanitizePhone(String(body.waHardware || ""));
     const email = String(body.email || "").trim();
     const address = String(body.address || "").trim();
+    const legalTitle = String(body.legalTitle || "Legalitas Perusahaan").trim();
+    const legalSubtitle = String(
+      body.legalSubtitle ||
+        "Transparansi dokumen resmi untuk kebutuhan verifikasi vendor, administrasi pengadaan sekolah, instansi, dan kemitraan bisnis."
+    ).trim();
+    const legalAhuNo = String(body.legalAhuNo || "").trim();
+    const legalAktaNo = String(body.legalAktaNo || "").trim();
+    const legalNotary = String(body.legalNotary || "").trim();
 
     if (!waSoftware || !waHardware || !email || !address) {
       return NextResponse.json(
@@ -36,7 +44,19 @@ export async function PUT(req: Request) {
 
     const updated = await prisma.setting.upsert({
       where: { id: 1 },
-      update: { companyName, logoUrl, waSoftware, waHardware, email, address },
+      update: {
+        companyName,
+        logoUrl,
+        waSoftware,
+        waHardware,
+        email,
+        address,
+        legalTitle,
+        legalSubtitle,
+        legalAhuNo,
+        legalAktaNo,
+        legalNotary,
+      },
       create: {
         id: 1,
         companyName,
@@ -45,6 +65,11 @@ export async function PUT(req: Request) {
         waHardware,
         email,
         address,
+        legalTitle,
+        legalSubtitle,
+        legalAhuNo,
+        legalAktaNo,
+        legalNotary,
       },
     });
     return NextResponse.json({ data: updated });

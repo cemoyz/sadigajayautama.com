@@ -58,6 +58,30 @@ export interface SettingDTO {
   waHardware: string;
   email: string;
   address: string;
+  legalTitle: string;
+  legalSubtitle: string;
+  legalAhuNo: string;
+  legalAktaNo: string;
+  legalNotary: string;
+}
+
+export interface LegalDocumentDTO {
+  id: string;
+  code: string;
+  badge: string;
+  title: string;
+  subtitle: string;
+  issuedDate: string;
+  notary: string | null;
+  pages: string | null;
+  size: string | null;
+  description: string;
+  fileUrl: string;
+  filename: string | null;
+  sortOrder: number;
+  isActive: boolean;
+  createdAt: string;
+  updatedAt: string;
 }
 
 export interface UserDTO {
